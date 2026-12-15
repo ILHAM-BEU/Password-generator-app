@@ -1,0 +1,286 @@
+/* ==========================================================
+   Password Generator — Frontend Mentor
+   Mobile-first. Tablet/Desktop: min-width 768px
+   ========================================================== */
+
+:root {
+  /* Figma rəngləri */
+  --grey-950: #08070b;
+  --grey-900: #18171f;
+  --grey-850: #24232c;
+  --grey-700: #54535b;
+  --grey-600: #817d92;
+  --grey-200: #e6e5ea;
+  --green-200: #a4ffaf;
+  --red-500: #f64a4a;
+  --orange-400: #fb7c58;
+  --yellow-300: #f8cd65;
+
+  --font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 64px 16px;
+  font-family: var(--font);
+  font-weight: 700;
+  color: var(--grey-200);
+  background: linear-gradient(180deg, #14131b 0%, var(--grey-950) 100%) no-repeat;
+  background-attachment: fixed;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--grey-600);
+}
+
+.app__body { display: flex; flex-direction: column; gap: 16px; }
+
+.card { background: var(--grey-850); }
+
+:focus-visible { outline: 2px solid var(--green-200); outline-offset: 4px; }
+
+/* ---------- Password box ---------- */
+.password-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px;
+}
+
+.password-box__text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--grey-200);
+  overflow-wrap: anywhere;
+}
+/* Şifrə boşdursa placeholder göstərilir — JS yalnız textContent = '' yazır */
+.password-box__text:empty::before {
+  content: "P4$5W0rD!";
+  color: var(--grey-700);
+}
+
+.password-box__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.password-box__copied {
+  font-size: 16px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--green-200);
+  opacity: 0;
+  visibility: hidden;
+}
+.password-box.is-copied .password-box__copied { opacity: 1; visibility: visible; }
+
+.copy-btn {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green-200);
+  cursor: pointer;
+  transition: color .15s;
+}
+.copy-btn svg { width: 18px; height: 20px; }
+.copy-btn:hover { color: var(--grey-200); }
+
+/* ---------- Options card ---------- */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 16px;
+}
+
+/* Length */
+.length { display: flex; flex-direction: column; gap: 8px; }
+.length__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.length__label { font-size: 16px; line-height: 20px; }
+.length__value { font-size: 24px; line-height: 32px; color: var(--green-200); }
+
+/* Slider — JS yalnız --fill (0..1) dəyişir */
+.slider {
+  --fill: 0;
+  --stop: calc(14px + (100% - 28px) * var(--fill));
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  background: linear-gradient(to right, var(--green-200) var(--stop), var(--grey-900) var(--stop));
+}
+.slider::-moz-range-track {
+  height: 8px;
+  background: linear-gradient(to right, var(--green-200) var(--stop), var(--grey-900) var(--stop));
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 2px solid var(--grey-200);
+  border-radius: 50%;
+  background: var(--grey-200);
+  transition: background .15s, border-color .15s;
+}
+.slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--grey-200);
+  border-radius: 50%;
+  background: var(--grey-200);
+  box-sizing: border-box;
+  transition: background .15s, border-color .15s;
+}
+.slider:hover::-webkit-slider-thumb,
+.slider:active::-webkit-slider-thumb { background: var(--grey-900); border-color: var(--green-200); }
+.slider:hover::-moz-range-thumb,
+.slider:active::-moz-range-thumb { background: var(--grey-900); border-color: var(--green-200); }
+.slider:focus-visible { outline: none; }
+.slider:focus-visible::-webkit-slider-thumb { background: var(--grey-900); border-color: var(--green-200); }
+.slider:focus-visible::-moz-range-thumb { background: var(--grey-900); border-color: var(--green-200); }
+
+/* Checkboxes */
+.checks { display: flex; flex-direction: column; gap: 16px; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.check__box {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--grey-200);
+  background: transparent center / 12px 9px no-repeat;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.check__box:hover { border-color: var(--green-200); }
+.check__box:checked {
+  border-color: var(--green-200);
+  background-color: var(--green-200);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath fill='none' stroke='%2318171F' stroke-width='2.5' d='m1 4.5 3.5 3.5L11 1.5'/%3E%3C/svg%3E");
+}
+
+/* Strength — JS yalnız data-level="0..4" yazır */
+.strength {
+  --level-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 16px;
+  background: var(--grey-900);
+}
+.strength__label { font-size: 16px; line-height: 20px; color: var(--grey-600); text-transform: uppercase; }
+.strength__result { display: flex; align-items: center; gap: 16px; }
+.strength__text { font-size: 18px; line-height: 24px; text-transform: uppercase; color: var(--grey-200); }
+.strength__bars { display: flex; gap: 8px; }
+.strength__bar {
+  width: 10px;
+  height: 28px;
+  border: 2px solid var(--grey-200);
+  background: transparent;
+}
+
+.strength[data-level="1"] { --level-color: var(--red-500); }
+.strength[data-level="2"] { --level-color: var(--orange-400); }
+.strength[data-level="3"] { --level-color: var(--yellow-300); }
+.strength[data-level="4"] { --level-color: var(--green-200); }
+
+.strength[data-level="1"] .strength__bar:nth-child(-n + 1),
+.strength[data-level="2"] .strength__bar:nth-child(-n + 2),
+.strength[data-level="3"] .strength__bar:nth-child(-n + 3),
+.strength[data-level="4"] .strength__bar:nth-child(-n + 4) {
+  background: var(--level-color);
+  border-color: var(--level-color);
+}
+
+/* Generate button */
+.generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 56px;
+  border: 2px solid var(--green-200);
+  background: var(--green-200);
+  color: var(--grey-850);
+  font: inherit;
+  font-size: 16px;
+  line-height: 20px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.generate-btn svg { width: 12px; height: 12px; }
+.generate-btn:hover { background: transparent; color: var(--green-200); }
+
+/* ---------- Tablet / Desktop ---------- */
+@media (min-width: 768px) {
+  body { padding-top: 133px; padding-bottom: 64px; }
+
+  .app { gap: 32px; }
+  .app__body { gap: 24px; }
+  .app__title { font-size: 24px; line-height: 32px; }
+
+  .password-box { min-height: 80px; padding: 19px 32px; }
+  .password-box__text { font-size: 32px; line-height: 42px; }
+  .password-box__copied { font-size: 18px; line-height: 24px; }
+  .copy-btn svg { width: 21px; height: 24px; }
+
+  .options { gap: 32px; padding: 24px 32px; }
+  .length { gap: 16px; }
+  .length__label { font-size: 18px; line-height: 24px; }
+  .length__value { font-size: 32px; line-height: 42px; }
+
+  .check { gap: 24px; font-size: 18px; line-height: 24px; }
+
+  .strength { min-height: 72px; padding: 20px 32px; }
+  .strength__label { font-size: 18px; line-height: 24px; }
+  .strength__text { font-size: 24px; line-height: 32px; }
+
+  .generate-btn { height: 65px; gap: 24px; font-size: 18px; line-height: 24px; }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="app__title">Password Generator</h1>
+
+    <div class="app__body">
+    <!-- Yaradılmış şifrə + kopyalama düyməsi -->
+    <!-- JS: #password-box elementinə "is-copied" class-ı əlavə et/sil → "COPIED" yazısı görünür -->
+    <section class="card password-box" id="password-box">
+      <p class="password-box__text" id="password" aria-live="polite" aria-label="Generated password"></p>
+      <div class="password-box__actions">
+        <span class="password-box__copied" id="copied-msg" aria-live="polite">Copied</span>
+        <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy password to clipboard">
+          <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Seçimlər: checkbox-lar name="uppercase|lowercase|numbers|symbols", slider id="length" -->
+    <form class="card options" id="generator-form" novalidate>
+
+      <div class="length">
+        <div class="length__row">
+          <label class="length__label" for="length">Character Length</label>
+          <output class="length__value" id="length-value" for="length">0</output>
+        </div>
+        <input class="slider" id="length" name="length" type="range" min="0" max="20" step="1" value="0" />
+      </div>
+
+      <div class="checks">
+        <label class="check">
+          <input class="check__box" type="checkbox" name="uppercase" />
+          <span class="check__text">Include Uppercase Letters</span>
+        </label>
+        <label class="check">
+          <input class="check__box" type="checkbox" name="lowercase" />
+          <span class="check__text">Include Lowercase Letters</span>
+        </label>
+        <label class="check">
+          <input class="check__box" type="checkbox" name="numbers" />
+          <span class="check__text">Include Numbers</span>
+        </label>
+        <label class="check">
+          <input class="check__box" type="checkbox" name="symbols" />
+          <span class="check__text">Include Symbols</span>
+        </label>
+      </div>
+
+      <!-- JS: #strength elementinin data-level="0..4" atributunu dəyiş, rəngləri CSS özü qoyur -->
+      <div class="strength" id="strength" data-level="0">
+        <span class="strength__label">Strength</span>
+        <div class="strength__result">
+          <span class="strength__text" id="strength-text" aria-live="polite"></span>
+          <div class="strength__bars" aria-hidden="true">
+            <span class="strength__bar"></span>
+            <span class="strength__bar"></span>
+            <span class="strength__bar"></span>
+            <span class="strength__bar"></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generate-btn" type="submit">
+        <span>Generate</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="m5.106 12 6-6-6-6-1.265 1.265 3.841 3.84H.001v1.79h7.681l-3.841 3.84z"/>
+        </svg>
+      </button>
+    </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
