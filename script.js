@@ -13,27 +13,27 @@ const STRENGTH_LABELS = ['', 'Too weak!', 'Weak', 'Medium', 'Strong'];
 let copiedTimer;
 let active_functions;
 
-function randomChoice(array) {
+function randomChoice(array){
     if (!array.length) return undefined;
     const randomIndex = Math.floor(Math.random() * array.length);
     return array[randomIndex];
 }
 
-function rand_lc() {
+function rand_lc(){
     return randomChoice(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
         'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'])
 }
 
-function rand_uc() {
+function rand_uc(){
     return randomChoice(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
         'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'])
 }
 
-function rand_num() {
+function rand_num(){
     return randomChoice(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'])
 }
 
-function rand_sym() {
+function rand_sym(){
     return randomChoice(['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+',
         '[', ']', '{', '}', ';', ':', ',', '.', '<', '>', '?', '/', '~'])
 }
@@ -50,30 +50,30 @@ function generatePassword(option) {
     }
     //functions obyektindən dəyəri true olan, yəni seçilən funksiyalar massivə yığılır.
     active_functions = []
-    for (const [isActive, fn] of Object.values(functions)) {
+    for(const [isActive, fn] of Object.values(functions)){
         if (isActive) {
             active_functions.push(fn)
         }
     }
     //uzunluq və ya checkbox seçilmədiyi halda boş qaytarılır
-    if (option.length === 0 || active_functions.length === 0) {
+    if(option.length === 0 || active_functions.length === 0){
         return '';
     }
     /*
     Seçilmiş hər bir checkboxa uyğun funksiyanın ən azı bir dəfə çağırılması təmin olunur
     İstisna-->(şifrə element sayının seçilən checkbox sayından az olduğu hallar)
      */
-    for (const fn of active_functions) {
+    for(const fn of active_functions){
         password += fn()
     }
     //Şifrə uzunluğu checkbox sayından kiçik olmadığı təqdirdə qalan elementlər təsadüfi şəkildə doldurulur.
-    while (password.length < option.length) {
+    while(password.length < option.length) {
         password += randomChoice(active_functions)()
     }
     //Şifrə string tipindən massivə çevrilir.
     const chars = password.split('')
     //Fisher-Yates alqoritminin tətbiqi
-    for (let i = chars.length - 1; i > 0; i--) {
+    for (let i = chars.length - 1; i > 0; i--){
         const j = Math.floor(Math.random() * (i + 1));
         [chars[i], chars[j]] = [chars[j], chars[i]];
     }
@@ -82,7 +82,7 @@ function generatePassword(option) {
 
 }
 
-function getStrength(password, active_functions) {
+function getStrength(password, active_functions){
     if(password.length===0 || active_functions.length===0)return 0;
     let length_score = 0;
     let type_score = 0;
@@ -117,9 +117,9 @@ function getStrength(password, active_functions) {
 }
 
 /** Formdakı cari seçimləri obyekt kimi qaytarır. */
-function getOptions() {
+function getOptions(){
     const f = form.elements;
-    return {
+    return{
         length: Number(slider.value),
         uppercase: f.uppercase.checked,
         lowercase: f.lowercase.checked,
@@ -129,38 +129,32 @@ function getOptions() {
 }
 
 /** Slider dəyişəndə rəqəmi və yaşıl doldurmanı yeniləyir. */
-function updateSlider() {
+function updateSlider(){
     const {min, max, value} = slider;
     lengthValue.textContent = value;
     slider.style.setProperty('--fill', (value - min) / (max - min));
 }
 
 /** Şifrəni ekrana yazır ('' → placeholder görünür). */
-function showPassword(password) {
+function showPassword(password){
     passwordEl.textContent = password;
     passwordBox.classList.remove('is-copied');
 }
 
-function showBackground(level) {
-    const url = STRENGTH_GIFS[level];
-    gifBackground.style.backgroundImage = url ? `url("${url}")` : 'none';
-}
-
 /** Güc göstəricisini yeniləyir (0..4). */
-function showStrength(level) {
+function showStrength(level){
     strengthEl.dataset.level = level;
     strengthText.textContent = STRENGTH_LABELS[level] || '';
-    showBackground(level);
 }
 
 /** Şifrəni panoya kopyalayıb "COPIED" yazısını 2 saniyə göstərir. */
-async function copyPassword() {
+async function copyPassword(){
     const password = passwordEl.textContent;
-    if (!password) return;
+    if(!password) return;
 
-    try {
+    try{
         await navigator.clipboard.writeText(password);
-    } catch {
+    }catch {
         // clipboard API işləməyən mühitlər üçün ehtiyat üsul
         const tmp = document.createElement('textarea');
         tmp.value = password;
@@ -175,7 +169,7 @@ async function copyPassword() {
     copiedTimer = setTimeout(() => passwordBox.classList.remove('is-copied'), 2000);
 }
 
-function generate() {
+function generate(){
     const options = getOptions();
     const password = generatePassword(options);
     showPassword(password);
