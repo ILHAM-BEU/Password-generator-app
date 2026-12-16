@@ -1,5 +1,3 @@
-'use strict';
-
 const form = document.getElementById('generator-form');
 const slider = document.getElementById('length');
 const lengthValue = document.getElementById('length-value');
